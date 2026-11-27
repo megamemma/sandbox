@@ -1,5 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js"
+import { initializeApp } from "./firebase-app.js";
+import { getDatabase,
+         ref,
+         push,
+         enableLogging } from "./firebase-database.js"
+
+enableLogging(true);
 
 const firebaseConfig = {
     databaseURL: "https://saving-links-ext-default-rtdb.europe-west1.firebasedatabase.app/"
@@ -7,6 +12,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig)
 const database = getDatabase(app)
+const referenceInDB = ref(database, "leads") 
 
 const inputEl = document.querySelector("#input-el");
 const ulEl = document.querySelector("#collected-links");
@@ -25,7 +31,8 @@ const deleteBtn = document.querySelector("#delete-btn");
 // }  
 
 inputBtn.addEventListener("click", () => {
-    const cleanInput = inputEl.value.trim;
+    const cleanInput = inputEl.value.trim();
+    console.log("The button is pressed, text:", cleanInput);
 
     if (!cleanInput) {
         inputEl.value = '';
@@ -33,7 +40,14 @@ inputBtn.addEventListener("click", () => {
     }
 
     // myLeads.push(cleanInput); 
-    console.log(cleanInput);
+    push(referenceInDB, cleanInput)
+        .then(() => {
+            console.log("went to the baseeeeee");
+        })
+        .catch((error) => {
+            console.error("ERRORRRRRR", error.code, error.message)
+        });
+
     inputEl.value = ''; 
 
     // render(myLeads);
