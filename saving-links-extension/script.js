@@ -2,7 +2,9 @@ import { initializeApp } from "./firebase-app.js";
 import { getDatabase,
          ref,
          push,
-         enableLogging } from "./firebase-database.js"
+         enableLogging,
+         onValue,
+         remove } from "./firebase-database.js"
 
 enableLogging(true);
 
@@ -25,6 +27,15 @@ const pasteBtn = document.querySelector("#paste-btn");
 
 const deleteBtn = document.querySelector("#delete-btn");
 
+onValue(referenceInDB, (snapshot) => {
+    const snapshotExists = snapshot.exists()
+    if (snapshotExists) {
+        const snapshotValues = snapshot.val();
+        const leads = Object.values(snapshotValues);
+        render(leads);
+    }
+}) 
+
 // if (leadsFromLocalStorage) {
 //     myLeads = leadsFromLocalStorage;
 //     render(myLeads);
@@ -32,7 +43,6 @@ const deleteBtn = document.querySelector("#delete-btn");
 
 inputBtn.addEventListener("click", () => {
     const cleanInput = inputEl.value.trim();
-    console.log("The button is pressed, text:", cleanInput);
 
     if (!cleanInput) {
         inputEl.value = '';
@@ -65,6 +75,8 @@ inputBtn.addEventListener("click", () => {
 // })
 
 deleteBtn.addEventListener("dblclick", () => {
+    remove(referenceInDB)
+    ulEl.innerHTML = ""
     // localStorage.clear();
     // myLeads = [];
     // render(myLeads);
