@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import './index.css';
+
 export default function App () {
     const shows = [
         'Mad Men',
@@ -6,10 +9,14 @@ export default function App () {
         'Severance',
     ];
 
+    // update memory, rerender: 
+    const [selectedShow, setSelectedShow] = useState(null);
+
     function pickRandomShow() {
-        const randomIndex = Math.floow(Math.random() * shows.length);
+        const randomIndex = Math.floor(Math.random() * shows.length);
         const chosenShow = shows[randomIndex];
-        alert(`Today, we're watching: ${chosenShow}`);
+
+        setSelectedShow(chosenShow);
     }
 
     const showItems = shows.map( (show, index) => {
@@ -23,6 +30,10 @@ export default function App () {
             <button onClick={pickRandomShow}>
                 Spin the Wheel
             </button>
+
+            { selectedShow && (
+                <h2>Today we're watching: {selectedShow}</h2>
+            )}
         </div>
     );
 }
