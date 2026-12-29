@@ -6,14 +6,23 @@ export default function App () {
         'Severance',
     ];
 
+    function pickRandomShow() {
+        const randomIndex = Math.floow(Math.random() * shows.length);
+        const chosenShow = shows[randomIndex];
+        alert(`Today, we're watching: ${chosenShow}`);
+    }
+
     const showItems = shows.map( (show, index) => {
-        <li key={index}>{show}</li>
+        return <li key={index}>{show}</li>
     });
 
     return (
         <div className="container">
             <h1>What to Watch?</h1>
             <ul>{showItems}</ul>
+            <button onClick={pickRandomShow}>
+                Spin the Wheel
+            </button>
         </div>
     );
 }
