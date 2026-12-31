@@ -61,6 +61,10 @@ button:active {
   transform: scale(0.96);
 }
 
+button:disabled {
+  cursor: wait;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
