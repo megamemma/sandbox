@@ -12,8 +12,10 @@ export default function App() {
   return (
     <div className="container">
         <h1>Ye's Quotes</h1>
-        <button onClick={getQuote}>Get a Quote</button>
+        <button onClick={getQuote}>get a quote</button>
 
+        {/* Only on the 1st appearance of quote, animation runs
+        for each, needs key */}
         {quote && (
           <blockquote>"{quote}"</blockquote>
         )}
